@@ -19,26 +19,26 @@
 class Zlsx < Formula
   desc "Tiny, read-only .xlsx parser + CLI (Zig, no third-party deps)"
   homepage "https://github.com/laurentfabre/zlsx"
-  version "0.2.8"
+  version "0.2.9"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.arm?
       url "https://github.com/laurentfabre/zlsx/releases/download/v#{version}/zlsx-#{version}-aarch64-apple-darwin.tar.gz"
-      sha256 "a7e52f2dffaadb116952cbee1fef7b0cf70fe03589fa06403533a8d40d98b9e9"
+      sha256 "3435c29b24c0dffe593689de3f2f238898e8f9a25d4565811535af3e0397ae36"
     else
       url "https://github.com/laurentfabre/zlsx/releases/download/v#{version}/zlsx-#{version}-x86_64-apple-darwin.tar.gz"
-      sha256 "aca90a918c5de68344b4ae16f16a20834d47f0b440d864c613905513196f9bdf"
+      sha256 "e3701a10e2b67c3a6e958e1751993f5ef779eb079df4190cb16b7564cd8b22b1"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
       url "https://github.com/laurentfabre/zlsx/releases/download/v#{version}/zlsx-#{version}-aarch64-linux-musl.tar.gz"
-      sha256 "b9a3581c78db752463ecab637805eba035153ad24a303046e33e29172b54b720"
+      sha256 "7162c5d71374a0e0bd245bf4b57a7bdb9bc6b81d61fb682db0cb80b3a741b903"
     else
       url "https://github.com/laurentfabre/zlsx/releases/download/v#{version}/zlsx-#{version}-x86_64-linux-musl.tar.gz"
-      sha256 "f269624c9812936c70979fdfbfd81dd251a5b07c51c1f2748ced9b6ce7525321"
+      sha256 "074f97cd11e5f70eeb37e0d2237144d49b91bb83ab47578ac0e268599e578293"
     end
   end
 
