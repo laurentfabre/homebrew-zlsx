@@ -19,31 +19,40 @@
 class Zlsx < Formula
   desc "Tiny, read-only .xlsx parser + CLI (Zig, no third-party deps)"
   homepage "https://github.com/laurentfabre/zlsx"
-  version "0.2.9"
+  # Keep version synced with build.zig.zon — the smoke `test do` block
+  # exercises both `zlsx` and `zlsx-extract-images`, and the latter
+  # only ships in 0.3.0+ tarballs. If you cherry-pick this template
+  # into a tap pinned to an older release, also drop the
+  # zlsx-extract-images line from the test block.
+  version "0.4.0"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.arm?
       url "https://github.com/laurentfabre/zlsx/releases/download/v#{version}/zlsx-#{version}-aarch64-apple-darwin.tar.gz"
-      sha256 "3435c29b24c0dffe593689de3f2f238898e8f9a25d4565811535af3e0397ae36"
+      sha256 "174fb88053ec3a6fce17cbf4541cd05c99578483b9ee8c5856613e925ed6cbe7"
     else
       url "https://github.com/laurentfabre/zlsx/releases/download/v#{version}/zlsx-#{version}-x86_64-apple-darwin.tar.gz"
-      sha256 "e3701a10e2b67c3a6e958e1751993f5ef779eb079df4190cb16b7564cd8b22b1"
+      sha256 "1564d72d0e7aab99c73de5c8985dac7baa2632f1f3f56a7a6270e87ce8c7d548"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
       url "https://github.com/laurentfabre/zlsx/releases/download/v#{version}/zlsx-#{version}-aarch64-linux-musl.tar.gz"
-      sha256 "7162c5d71374a0e0bd245bf4b57a7bdb9bc6b81d61fb682db0cb80b3a741b903"
+      sha256 "9131587397260d6bb252fbe550955bf85e500af9710689985ab34e261aecddbc"
     else
       url "https://github.com/laurentfabre/zlsx/releases/download/v#{version}/zlsx-#{version}-x86_64-linux-musl.tar.gz"
-      sha256 "074f97cd11e5f70eeb37e0d2237144d49b91bb83ab47578ac0e268599e578293"
+      sha256 "66e8f4599943bfd8a0e3c1344d72b04b5aa7fea9b551e494fa5b6af39445b3b1"
     end
   end
 
   def install
-    bin.install "bin/zlsx"
+    # 0.3.0+ tarballs ship two binaries: the main `zlsx` CLI and
+    # `zlsx-extract-images` (standalone OOXML image extractor that
+    # uses the new zlsx_pkg package layer). `bin.install Dir["bin/*"]`
+    # picks up both regardless of platform suffix.
+    bin.install Dir["bin/*"]
     lib.install Dir["lib/*"]
     include.install "include/zlsx.h"
     doc.install "README.md"
@@ -52,5 +61,9 @@ class Zlsx < Formula
   test do
     # Basic sanity: --help prints usage.
     assert_match "usage: zlsx", shell_output("#{bin}/zlsx --help")
+    # extract-images binary is present (0.3.0+) and prints its usage
+    # banner on stderr when invoked with no args. Exit code 1 is the
+    # documented bad-usage signal.
+    assert_match "usage:", shell_output("#{bin}/zlsx-extract-images 2>&1", 1)
   end
 end
