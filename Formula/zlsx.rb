@@ -24,26 +24,26 @@ class Zlsx < Formula
   # only ships in 0.3.0+ tarballs. If you cherry-pick this template
   # into a tap pinned to an older release, also drop the
   # zlsx-extract-images line from the test block.
-  version "0.6.0"
+  version "0.7.0"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.arm?
       url "https://github.com/laurentfabre/zlsx/releases/download/v#{version}/zlsx-#{version}-aarch64-apple-darwin.tar.gz"
-      sha256 "14b83bfc8b86da25879bfed9323d8e72e7cdd873890107e2b51ad6f5e48915b5"
+      sha256 "3d43a5fd71ce968916ad89f829b35158546f4c338cb70a110162b95ef95dfc6b"
     else
       url "https://github.com/laurentfabre/zlsx/releases/download/v#{version}/zlsx-#{version}-x86_64-apple-darwin.tar.gz"
-      sha256 "0c646c91645f0c8d0f34fc1b2d72426ec87887ef9247295430df88e6154c1d04"
+      sha256 "bc1348102460ac91e847d78ac45e7bd67a4cc4d9a17c649c1c8538a501a6ff68"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
       url "https://github.com/laurentfabre/zlsx/releases/download/v#{version}/zlsx-#{version}-aarch64-linux-musl.tar.gz"
-      sha256 "c8808232441a5160288f2952257540850a2923b7efa4741d52f682eb52156a04"
+      sha256 "e67b34b6e208bcb422d7bc23b794aed2fe9154b1fa538a8938b0ff661551343c"
     else
       url "https://github.com/laurentfabre/zlsx/releases/download/v#{version}/zlsx-#{version}-x86_64-linux-musl.tar.gz"
-      sha256 "01b9443ba9316ce16dc7dde6ebd3b4fe53c2d74e86ce238cb73d08502269fd3e"
+      sha256 "b5835555fff744e0c628ad9062c1c88ad1d402dabf57abc46b6297755594e6de"
     end
   end
 
