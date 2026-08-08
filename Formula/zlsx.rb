@@ -24,26 +24,28 @@ class Zlsx < Formula
   # only ships in 0.3.0+ tarballs. If you cherry-pick this template
   # into a tap pinned to an older release, also drop the
   # zlsx-extract-images line from the test block.
-  version "0.7.0"
-  license "MIT"
+  version "0.8.0"
+  # Proprietary (commercial + 60-day eval). Distribute via personal tap
+  # only; homebrew/core requires OSI-approved licenses.
+  license :cannot_represent
 
   on_macos do
     if Hardware::CPU.arm?
       url "https://github.com/laurentfabre/zlsx/releases/download/v#{version}/zlsx-#{version}-aarch64-apple-darwin.tar.gz"
-      sha256 "3d43a5fd71ce968916ad89f829b35158546f4c338cb70a110162b95ef95dfc6b"
+      sha256 "c179a1bef4ef7d5c7345c10f518113d1ba53df7b7ae149ed40fb54f44451810f"
     else
       url "https://github.com/laurentfabre/zlsx/releases/download/v#{version}/zlsx-#{version}-x86_64-apple-darwin.tar.gz"
-      sha256 "bc1348102460ac91e847d78ac45e7bd67a4cc4d9a17c649c1c8538a501a6ff68"
+      sha256 "bcc27740d719b8b4d07572772982a6afd9c81e87a9d6852843be2e23feabb588"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
       url "https://github.com/laurentfabre/zlsx/releases/download/v#{version}/zlsx-#{version}-aarch64-linux-musl.tar.gz"
-      sha256 "e67b34b6e208bcb422d7bc23b794aed2fe9154b1fa538a8938b0ff661551343c"
+      sha256 "6efb11f54df39d55e3b37f732d7b220baa7aefa9bb2d311ce6a822e2c282c791"
     else
       url "https://github.com/laurentfabre/zlsx/releases/download/v#{version}/zlsx-#{version}-x86_64-linux-musl.tar.gz"
-      sha256 "b5835555fff744e0c628ad9062c1c88ad1d402dabf57abc46b6297755594e6de"
+      sha256 "1eeb768cd9a03422c532bb778b2e8c629d2898af3177fa531cce315cfb83da97"
     end
   end
 
@@ -55,7 +57,11 @@ class Zlsx < Formula
     bin.install Dir["bin/*"]
     lib.install Dir["lib/*"]
     include.install "include/zlsx.h"
-    doc.install "README.md"
+    # THIRD_PARTY_NOTICES.md carries the Unicode License v3 notice for
+    # the UCD-derived tables compiled into the binaries. The license
+    # requires it to travel with copies, so it installs alongside the
+    # README rather than being dropped as documentation noise.
+    doc.install "README.md", "THIRD_PARTY_NOTICES.md"
   end
 
   test do
