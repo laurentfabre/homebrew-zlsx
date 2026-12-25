@@ -17,14 +17,14 @@
 # tarball so downstream C consumers can install them manually.
 
 class Zlsx < Formula
-  desc "Tiny, read-only .xlsx parser + CLI (Zig, no third-party deps)"
+  desc "Read, edit and recalculate Excel workbooks"
   homepage "https://github.com/laurentfabre/zlsx"
   # Keep version synced with build.zig.zon — the smoke `test do` block
   # exercises both `zlsx` and `zlsx-extract-images`, and the latter
   # only ships in 0.3.0+ tarballs. If you cherry-pick this template
   # into a tap pinned to an older release, also drop the
   # zlsx-extract-images line from the test block.
-  version "0.8.0"
+  version "0.9.0"
   # Proprietary (commercial + 60-day eval). Distribute via personal tap
   # only; homebrew/core requires OSI-approved licenses.
   license :cannot_represent
@@ -32,20 +32,20 @@ class Zlsx < Formula
   on_macos do
     if Hardware::CPU.arm?
       url "https://github.com/laurentfabre/zlsx/releases/download/v#{version}/zlsx-#{version}-aarch64-apple-darwin.tar.gz"
-      sha256 "c179a1bef4ef7d5c7345c10f518113d1ba53df7b7ae149ed40fb54f44451810f"
+      sha256 "3fea81725e54323a485406a2da3dd3762db54b4c0dfcbeda917eafdc945c688c"
     else
       url "https://github.com/laurentfabre/zlsx/releases/download/v#{version}/zlsx-#{version}-x86_64-apple-darwin.tar.gz"
-      sha256 "bcc27740d719b8b4d07572772982a6afd9c81e87a9d6852843be2e23feabb588"
+      sha256 "17740dc883c6e16ef305cb098394aab4df141bc43fa2a6e037e0120a4a1493a3"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
       url "https://github.com/laurentfabre/zlsx/releases/download/v#{version}/zlsx-#{version}-aarch64-linux-musl.tar.gz"
-      sha256 "6efb11f54df39d55e3b37f732d7b220baa7aefa9bb2d311ce6a822e2c282c791"
+      sha256 "8d14d81d361393e6f32adeb9ab192e6132db226436566ecb0a97cb1c69c6ade6"
     else
       url "https://github.com/laurentfabre/zlsx/releases/download/v#{version}/zlsx-#{version}-x86_64-linux-musl.tar.gz"
-      sha256 "1eeb768cd9a03422c532bb778b2e8c629d2898af3177fa531cce315cfb83da97"
+      sha256 "20c446bead3f4278bf83478ca60f6ba17af9d689f6616451ca1a20da473ec351"
     end
   end
 
@@ -65,7 +65,10 @@ class Zlsx < Formula
   end
 
   test do
-    # Basic sanity: --help prints usage.
+    assert_equal "zlsx #{version}", shell_output("#{bin}/zlsx --version").strip
+    assert_path_exists include/"zlsx.h"
+    assert_path_exists lib/shared_library("libzlsx")
+    assert_path_exists lib/"libzlsx.a"
     assert_match "usage: zlsx", shell_output("#{bin}/zlsx --help")
     # extract-images binary is present (0.3.0+) and prints its usage
     # banner on stderr when invoked with no args. Exit code 1 is the
